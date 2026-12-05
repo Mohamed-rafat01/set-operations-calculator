@@ -1,0 +1,12 @@
+build/
+build-*/
+*.user
+*.o
+*.obj
+Makefile
+.qmake.stash
+moc_*
+*.exe
+SetOperationsCalculator
+.vscode/
+.idea/
