@@ -60,7 +60,7 @@ set-operations-calculator/
 ### 2) باستخدام CMake من سطر الأوامر
 
 ```bash
-git clone https://github.com/<username>/set-operations-calculator.git
+git clone https://github.com/Mohamed-rafat01/set-operations-calculator.git
 cd set-operations-calculator
 cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
 cmake --build build
