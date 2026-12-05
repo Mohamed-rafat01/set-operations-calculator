@@ -1,3 +1,11 @@
+// =====================================================================
+//  Set Operations Calculator (Qt / C++)
+// =====================================================================
+
+
+// =====================================================================
+//  PART 1: LIBRARIES (المكتبات)
+// =====================================================================
 #include <QApplication>
 #include <QWidget>
 #include <QLineEdit>
@@ -15,12 +23,19 @@
 
 using namespace std;
 
+
+// =====================================================================
+//  PART 2: CLASS DEFINITION & MEMBER VARIABLES (تعريف الكلاس والمتغيرات)
+// =====================================================================
 class SetCalculator : public QWidget {
 private:
     QLineEdit *inputA, *inputB;
     QTextEdit *result;
 
-    // Read input and convert it into a set
+
+    // =================================================================
+    //  PART 3: READ INPUT -> SET (قراءة المدخلات وتحويلها لمجموعة)
+    // =================================================================
     bool readSet(QString text, set<int>& s) {
         s.clear();
 
@@ -42,7 +57,10 @@ private:
         return true;
     }
 
-    // Display set in a readable format
+
+    // =================================================================
+    //  PART 4: DISPLAY SET (عرض المجموعة بشكل {1, 2, 3})
+    // =================================================================
     QString displaySet(set<int> s) {
         QString output = "{";
         bool first = true;
@@ -58,7 +76,10 @@ private:
         return output + "}";
     }
 
-    // Perform set operations
+
+    // =================================================================
+    //  PART 5: SET OPERATIONS (عمليات المجموعات)
+    // =================================================================
     void calculate(QString op) {
         set<int> A, B, R;
 
@@ -99,7 +120,10 @@ private:
         );
     }
 
-    // Check whether A is a subset of B
+
+    // =================================================================
+    //  PART 6: CHECK SUBSET (التحقق من المجموعة الجزئية)
+    // =================================================================
     void checkSubset() {
         set<int> A, B;
 
@@ -125,6 +149,9 @@ private:
 
 public:
     SetCalculator() {
+        // =============================================================
+        //  PART 7: WINDOW, TITLE & INPUT FIELDS (النافذة والعنوان وحقول الإدخال)
+        // =============================================================
         setWindowTitle("Set Operations Calculator");
         resize(650, 520);
 
@@ -148,6 +175,10 @@ public:
         inputB->setPlaceholderText("Example: 3, 4, 5, 6");
         mainLayout->addWidget(inputB);
 
+
+        // =============================================================
+        //  PART 8: OPERATION BUTTONS (أزرار العمليات)
+        // =============================================================
         QGridLayout *grid = new QGridLayout;
 
         QStringList operations = {
@@ -176,6 +207,10 @@ public:
             }
         }
 
+
+        // =============================================================
+        //  PART 9: EXTRA BUTTONS: SUBSET / EXAMPLE / CLEAR (الأزرار الإضافية)
+        // =============================================================
         QPushButton *subsetBtn = new QPushButton("Check Subset");
         grid->addWidget(subsetBtn, row, 1);
 
@@ -201,6 +236,10 @@ public:
 
         mainLayout->addLayout(grid);
 
+
+        // =============================================================
+        //  PART 10: RESULT AREA (خانة النتيجة)
+        // =============================================================
         mainLayout->addWidget(new QLabel("Result:"));
 
         result = new QTextEdit;
@@ -208,6 +247,10 @@ public:
         result->setPlaceholderText("Operation result will appear here...");
         mainLayout->addWidget(result);
 
+
+        // =============================================================
+        //  PART 11: STYLING (التنسيق والألوان)
+        // =============================================================
         setStyleSheet(
             "QWidget { background-color: #101827; color: white; }"
             "QLineEdit, QTextEdit {"
@@ -230,6 +273,10 @@ public:
     }
 };
 
+
+// =====================================================================
+//  PART 12: MAIN FUNCTION (الدالة الرئيسية)
+// =====================================================================
 int main(int argc, char *argv[]) {
     QApplication app(argc, argv);
 

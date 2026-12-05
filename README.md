@@ -36,7 +36,8 @@ Check Subset         -> A is NOT a Subset of B
 set-operations-calculator/
 ├── src/
 │   └── main.cpp                  # الكود الكامل للتطبيق
-├── docs/                         # ملفات البريزنتيشن والتوثيق
+├── docs/
+│   └── CODE_EXPLANATION.md       # الكود متقسم 12 جزء مع شرح كل جزء
 ├── CMakeLists.txt                # البناء باستخدام CMake
 ├── SetOperationsCalculator.pro   # البناء باستخدام qmake / Qt Creator
 └── README.md
@@ -98,3 +99,7 @@ sudo apt install qt6-base-dev cmake g++
 
 البرنامج بيستخدم `std::set<int>` ودوال مكتبة `<algorithm>` القياسية:
 `std::set_union`، `std::set_intersection`، `std::set_difference`، `std::set_symmetric_difference`، و`std::includes`.
+
+## شرح الكود
+
+الكود في `src/main.cpp` متقسم 12 جزء، وفوق كل جزء اسمه. شرح كل جزء لوحده موجود في [docs/CODE_EXPLANATION.md](docs/CODE_EXPLANATION.md).
